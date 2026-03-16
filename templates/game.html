@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Word Chain AI Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="game-container">
+    <h1>Word Chain Game 👾</h1>
+    <h3>Player: {{ username }} | Score: {{ score }}</h3>
+    {% if game_over %}
+        <div class="game-over">
+            <h2>{{ message }}</h2>
+            <form method="POST">
+                <button name="end_game">End Game</button>
+            </form>
+        </div>
+    {% else %}
+        <div class="chat-box">
+            {% for msg in conversation %}
+                {% if msg.speaker == "AI" %}
+                    <div class="ai-message">
+                        <strong>🤖:</strong> {{ msg.word }}
+                    </div>
+                {% else %}
+                    <div class="user-message">
+                        <strong>{{ username }}:</strong> {{ msg.word }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        {% if message %}
+            <p class="error">{{ message }}</p>
+        {% endif %}
+        <form method="POST" class="input-form">
+            <input type="text" name="word" placeholder="Enter a word" required>
+            <button type="submit">Submit</button>
+            <button name="end_game">End Game</button>
+        </form>
+    {% endif %}
+</div>
+</body>
+</html>
